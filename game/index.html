@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALBATROSS Mk.VI · Seraphine Archipelago Flight Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="hud">
+    <section id="mission-card" class="card">
+      <div id="mission-title">ALBATROSS Mk.VI</div>
+      <div id="mission-meta">LOADING…</div>
+    </section>
+
+    <section id="top-bar">
+      <div id="heading-tape"></div>
+      <div id="readouts">
+        <div><label>IAS</label><b id="hud-ias">000 KT</b></div>
+        <div><label>HDG</label><b id="hud-hdg">000°</b></div>
+        <div><label>ALT</label><b id="hud-alt">0000 FT</b></div>
+      </div>
+    </section>
+
+    <section id="env-card" class="card">
+      <div class="env-row"><b id="wx-label">CLEAR AZURE</b>
+        <span class="btns"><button id="btn-weather" title="Cycle weather [V]">[V] WX</button></span></div>
+      <div class="env-row"><span id="clock-loc">LOC --:--:--</span>
+        <span class="btns"><button id="btn-hour-back" title="[ key">[-1H]</button><button id="btn-hour-fwd" title="] key">[+1H]</button></span></div>
+      <div id="clock-utc">UTC --:--:--</div>
+      <div id="wx-metar">OAT -- · QNH ---- · WIND ---</div>
+      <div id="gps-sector">SECTOR</div>
+      <div id="gps-coords">--</div>
+    </section>
+
+    <div id="event-banner" class="event-banner"></div>
+
+    <section id="six-pack-strip" class="card">
+      <canvas id="six-pack-canvas" width="628" height="100"></canvas>
+      <div class="telemetry">
+        <div><label>THR</label><b id="sp-thr">--</b></div>
+        <div><label>FLAPS</label><b id="sp-flaps">--</b></div>
+        <div><label>GEAR</label><b id="sp-gear">--</b></div>
+        <div><label>RPM</label><b id="sp-rpm">--</b></div>
+      </div>
+    </section>
+
+    <section id="compact-avionics" class="card">
+      <div class="pills">
+        <span id="pill-stall" class="pill">STALL</span>
+        <span id="pill-brake" class="pill">BRAKE</span>
+        <span id="pill-fuel" class="pill">LOW FUEL</span>
+        <span id="pill-gear" class="pill green">GEAR ↓</span>
+      </div>
+      <div class="compact-row">
+        <canvas id="compact-adi" width="86" height="86"></canvas>
+        <div class="telemetry">
+          <div><label>V/S</label><b id="comp-vs">0</b></div>
+          <div><label>AGL</label><b id="comp-agl">0 FT</b></div>
+          <div><label>FLAPS</label><b id="comp-flaps">0°</b></div>
+          <div><label>IAS·THR</label><b id="comp-ias-thr">--</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="radar-card" class="card">
+      <canvas id="radar-canvas" width="220" height="220"></canvas>
+      <div class="btns radar-btns">
+        <button id="btn-map" title="Toggle map [N]">[N] MAP ON</button>
+        <button id="btn-rmode" title="Toggle 2D/3D [TAB]">[TAB] 2D</button>
+      </div>
+    </section>
+
+    <section id="help" class="card">
+      W/S pitch · A/D roll · Q/E rudder · SHIFT/CTRL throttle · SPACE WEP · B brake · G gear · F flaps<br>
+      C camera · V weather · [ ] clock · N map · TAB 2D/3D · H gauges · P autopilot · R restart · 1-4 sorties · M mute
+    </section>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
